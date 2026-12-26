@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://dmywrhtbxjd13"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_rfm1e"]
+[ext_resource type="Texture2D" uid="uid://bh26e1maseq0i" path="res://assets/player.png" id="1_sy7gn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttxbm"]
+atlas = ExtResource("1_sy7gn")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8d60f"]
+atlas = ExtResource("1_sy7gn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb4hx"]
+atlas = ExtResource("1_sy7gn")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o135l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttxbm")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8d60f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tb4hx")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l0mtm"]
+radius = 6.0
+height = 48.0
+
+[node name="Player" type="CharacterBody2D"]
+texture_filter = 1
+collision_layer = 4
+collision_mask = 11
+slide_on_ceiling = false
+script = ExtResource("1_rfm1e")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_o135l")
+animation = &"jump"
+autoplay = "run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_l0mtm")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -48)
+limit_left = 0
+limit_right = 720
+limit_bottom = 384
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[node name="ImmunityTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.1
+
+[connection signal="timeout" from="ImmunityTimer" to="." method="_on_immunity_timer_timeout"]

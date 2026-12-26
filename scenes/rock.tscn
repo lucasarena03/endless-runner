@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmv7r3pq25g1j"]
+
+[ext_resource type="PackedScene" uid="uid://crhuryvl7kqci" path="res://scenes/obstacle.tscn" id="1_03qrx"]
+[ext_resource type="Texture2D" uid="uid://c8f8877keq0rj" path="res://assets/obstacle/rock.png" id="2_mnr3n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8eg0d"]
+radius = 21.2132
+
+[node name="Rock" instance=ExtResource("1_03qrx")]
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_mnr3n")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CircleShape2D_8eg0d")

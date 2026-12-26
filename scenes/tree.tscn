@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bve26xx0r7x7q"]
+
+[ext_resource type="Texture2D" uid="uid://do32duwf6fq1w" path="res://assets/environment/tree.png" id="1_pg2mc"]
+[ext_resource type="Script" path="res://scripts/basic_decoration.gd" id="2_d67gs"]
+
+[node name="Tree" type="Sprite2D"]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_pg2mc")
+script = ExtResource("2_d67gs")
+possible_textures = Array[Texture]([ExtResource("1_pg2mc")])

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdqkr0egud32l"]
+
+[ext_resource type="Script" path="res://scripts/cloud.gd" id="1_5u4b0"]
+
+[node name="Cloud" type="Sprite2D"]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_5u4b0")

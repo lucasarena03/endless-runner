@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3m3j61hmu8ad"]
+
+[ext_resource type="PackedScene" uid="uid://crhuryvl7kqci" path="res://scenes/obstacle.tscn" id="1_ukf7r"]
+[ext_resource type="Texture2D" uid="uid://ba4qecrpr3a3u" path="res://assets/obstacle/log.png" id="2_fgvgp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ri155"]
+size = Vector2(64, 18)
+
+[node name="Log" instance=ExtResource("1_ukf7r")]
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_fgvgp")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_ri155")

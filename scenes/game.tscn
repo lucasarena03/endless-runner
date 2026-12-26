@@ -1,0 +1,119 @@
+[gd_scene load_steps=10 format=3 uid="uid://bkhwhds15w2o8"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_k53x2"]
+[ext_resource type="PackedScene" uid="uid://c7tspbn63rr7k" path="res://scenes/terrain.tscn" id="2_fnivm"]
+[ext_resource type="Script" path="res://scripts/background.gd" id="4_3r10h"]
+[ext_resource type="PackedScene" uid="uid://dmywrhtbxjd13" path="res://scenes/player.tscn" id="4_i6qnb"]
+[ext_resource type="Texture2D" uid="uid://djvoth0ol4mmk" path="res://assets/environment/sky.png" id="4_mjt0t"]
+[ext_resource type="Script" path="res://scripts/gui.gd" id="5_0p37o"]
+[ext_resource type="Texture2D" uid="uid://iscp0nedos23" path="res://assets/healthbar_back.png" id="7_72527"]
+[ext_resource type="Texture2D" uid="uid://chv2r5r6hxj20" path="res://assets/healthbar_front.png" id="8_m04xs"]
+[ext_resource type="PackedScene" uid="uid://b1c513uvcifi6" path="res://scenes/end_dialog.tscn" id="9_kc3c7"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_k53x2")
+
+[node name="Player" parent="." instance=ExtResource("4_i6qnb")]
+unique_name_in_owner = true
+position = Vector2(128, 128)
+
+[node name="Environment" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Terrain1" parent="Environment" instance=ExtResource("2_fnivm")]
+unique_name_in_owner = true
+position = Vector2(0, 384)
+
+[node name="Terrain2" parent="Environment" instance=ExtResource("2_fnivm")]
+unique_name_in_owner = true
+position = Vector2(-1080, 0)
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+script = ExtResource("4_3r10h")
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_mjt0t")
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Clouds" type="Node" parent="Background"]
+
+[node name="GUI" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("5_0p37o")
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI"]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+metadata/_edit_lock_ = true
+
+[node name="LivesProgress" type="TextureProgressBar" parent="GUI/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+fill_mode = 5
+nine_patch_stretch = true
+texture_under = ExtResource("7_72527")
+texture_progress = ExtResource("8_m04xs")
+
+[node name="Label" type="Label" parent="GUI/MarginContainer/LivesProgress"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 1
+
+[node name="ScoreLabel" type="RichTextLabel" parent="GUI/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.87451, 0.87451, 0.87451, 1)
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="BestLabel" type="RichTextLabel" parent="GUI/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.843137, 0.843137, 0.843137, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="EndDialog" parent="GUI/MarginContainer" instance=ExtResource("9_kc3c7")]
+unique_name_in_owner = true
+process_mode = 2
+visible = false
+layout_mode = 2
+
+[connection signal="die" from="Player" to="." method="_on_player_die"]
+[connection signal="lives_changed" from="Player" to="GUI" method="_on_player_lives_changed"]

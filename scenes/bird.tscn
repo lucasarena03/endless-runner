@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://dgvqan6fi0hk2"]
+
+[ext_resource type="PackedScene" uid="uid://crhuryvl7kqci" path="res://scenes/obstacle.tscn" id="1_06nt2"]
+[ext_resource type="Texture2D" uid="uid://2bewfrg1x2sv" path="res://assets/obstacle/bird.png" id="2_28wmm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y2kg1"]
+radius = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1m3f"]
+atlas = ExtResource("2_28wmm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tn4pk"]
+atlas = ExtResource("2_28wmm")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xcylw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1m3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tn4pk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Bird" instance=ExtResource("1_06nt2")]
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CircleShape2D_y2kg1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2"]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_xcylw")
+autoplay = "default"
+frame_progress = 0.103458
